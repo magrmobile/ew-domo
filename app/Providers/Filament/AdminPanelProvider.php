@@ -2,6 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\AvatarProviders\BoringAvatarsProvider;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Auth\Pages\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -26,11 +29,9 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('')
-            ->login()
-            ->colors([
-                'primary' => Color::Yellow,
-            ])
+            ->login(Login::class)
+            ->profile()
+            ->passwordReset()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
@@ -39,8 +40,15 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
+                // FilamentInfoWidget::class,
             ])
+            ->unsavedChangesAlerts()
+            ->defaultAvatarProvider(BoringAvatarsProvider::class)
+            ->brandName('Enerwire Domo')
+            // (->brandLogo(fn () => view('filament.app.logo'))
+            ->brandLogoHeight('1.25rem')
+            ->databaseNotifications()
+            ->databaseNotificationsPolling(30)
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -52,8 +60,15 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->plugins([
+                FilamentShieldPlugin::make(),
+            ])
             ->authMiddleware([
                 Authenticate::class,
+            ])
+            ->spa()
+            ->colors([
+                'primary' => Color::Amber,
             ]);
     }
 }

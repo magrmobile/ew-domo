@@ -18,9 +18,29 @@ class ListRounds extends ListRecords
         return [
             CreateAction::make(),
             ExportAction::make('xlsx')
-                    ->label('Exportar XLSX')
-                    ->color('success')
-                    ->exports([ExcelExport::make()->fromTable()->withWriterType(Excel::XLSX)]),
+                ->label('Exportar XLSX')
+                ->color('success')
+                ->exports([
+                    ExcelExport::make()
+                        ->fromTable()
+                        ->ignoreFormatting()
+                        ->queue()
+                        ->withChunkSize(2000)
+                        ->except('created_at', 'updated_at')
+                        ->withWriterType(Excel::XLSX),
+                ]),
+            ExportAction::make('csv')
+                ->label('Exportar CSV')
+                ->color('warning')
+                ->exports([
+                    ExcelExport::make()
+                        ->fromTable()
+                        ->ignoreFormatting()
+                        ->queue()
+                        ->withChunkSize(2000)
+                        ->except('created_at', 'updated_at')
+                        ->withWriterType(Excel::CSV),
+                ]),
         ];
     }
 }

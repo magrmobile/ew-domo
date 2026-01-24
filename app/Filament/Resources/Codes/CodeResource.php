@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class CodeResource extends Resource
 {
@@ -25,6 +26,8 @@ class CodeResource extends Resource
     protected static ?string $modelLabel = 'Codigo';
 
     protected static ?string $navigationLabel = 'Codigos de Paro';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Configuraciones';
 
     public static function form(Schema $schema): Schema
     {

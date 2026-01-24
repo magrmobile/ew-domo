@@ -18,9 +18,13 @@ class ListProducts extends ListRecords
         return [
             CreateAction::make(),
             ExportAction::make('xlsx')
-                    ->label('Exportar XLSX')
-                    ->color('success')
-                    ->exports([ExcelExport::make()->fromTable()->withWriterType(Excel::XLSX)]),
+                ->label('Exportar XLSX')
+                ->color('success')
+                ->exports([ExcelExport::make()->fromTable()->withWriterType(Excel::XLSX)]),
+            ExportAction::make('csv')
+                ->label('Exportar CSV')
+                ->color('warning')
+                ->exports([ExcelExport::make()->fromTable()->withWriterType(Excel::CSV)]),
         ];
     }
 }
